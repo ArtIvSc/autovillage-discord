@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>AutoVillage</title>
-<link rel="stylesheet" href="game.css?v=da4bbe00">
+<link rel="stylesheet" href="game.css?v=71f93cc9">
 </head>
 <body>
 <canvas id="c"></canvas>
@@ -32,8 +32,9 @@
         <button id="bTop">Leaderboard</button>
         <button data-go="pSet">Settings</button>
       </div>
+      <button data-feedback>Feedback</button>
     </div>
-    <div class="ver">v0.308 · web</div>
+    <div class="ver">v0.311 · web</div>
   </div>
   <div class="panel menuCompact" id="pSet">
     <h2>Settings</h2>
@@ -80,12 +81,24 @@
     <div class="msg" id="topMsg"></div>
     <button data-back>Back</button>
   </div>
+  <div class="panel menuCompact" id="pFeedback">
+    <h2>Feedback</h2>
+    <form id="feedbackForm">
+      <label>Type <select id="feedbackType"><option value="bug">Report a bug</option><option value="idea">Suggest an idea</option></select></label>
+      <label>Message <textarea id="feedbackText" required maxlength="2000" rows="4"></textarea></label>
+      <p id="feedbackDetails"></p>
+      <div id="feedbackStatus" role="status"></div>
+      <button id="feedbackSend" type="submit">Send</button>
+      <button type="button" data-back>Back</button>
+    </form>
+  </div>
   <div class="panel menuCompact" id="pPause">
     <h2>Paused</h2>
     <button id="bResume">Continue game</button>
     <button data-go="pRestart">Restart</button>
     <button data-go="pSet">Settings</button>
     <button id="bToMenu">Main menu</button>
+    <button data-feedback hidden>Feedback</button>
   </div>
   <div class="panel menuCompact" id="pOver">
     <h2>Game Over</h2>
@@ -98,6 +111,6 @@
 </div>
 <script src="discord.js?v=2ca6ccca"></script>
 <script src="settings.js?v=158555e3"></script>
-<script src="game.js?v=08b36470"></script>
+<script src="game.js?v=5cc6c0e1"></script>
 </body>
 </html>
