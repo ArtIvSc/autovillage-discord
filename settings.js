@@ -355,6 +355,7 @@ window.AV_SETTINGS = {
     buildEvery: [15, 30],   // a new building (site) every 15-30 s
     decisionEvery: [30, 60],   // a new decision every 30-60 s
     decisionTime: 20,   // time to answer; then the second answer (refuse / decline / ignore) happens
+    budgetEvery: 30,   // seconds of active play at real-time speed between budget prompts
     leash: 8,   // fighters only go after enemies this close to their own village; workers only work inside it
     // Идеи 2026-11-25: fighters of one type group into squads that move together, go further and are dragged as one
     squadMin: 3,   // a squad forms once this many free fighters of one type live in one village ...
@@ -363,6 +364,8 @@ window.AV_SETTINGS = {
     squadFight: 3,   // squad members fight enemies this close to their leader, otherwise keep formation
     enemySquadMin: 10,   // phase-2 wave enemies come in squads of this many ...
     enemySquadMax: 20,   // ... to this many, one enemy type per squad (they can't be dragged)
+    defenseMin: 50,   // temporary capital defenders on arrival of the first enemy
+    defenseMax: 100,   // two per enemy, bounded by these two settings
     budget: {   // Идеи 2026-11-25: default shares (%) of what is built by itself; the player sets them in the Budget panel
       military: 50,
       food: 35,
