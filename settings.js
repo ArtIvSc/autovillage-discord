@@ -38,8 +38,8 @@ window.AV_SETTINGS = {
   },
   waves: {
     first: 1,   // first wave warning at this time
-    interval: 60,   // time between waves
-    warning: 2,   // the "Wave N" ribbon shows this long before the enemies come
+    respite: 10,   // time after the previous wave is cleared
+    warning: 2,   // delay before enemies arrive after the first wave announcement
     spacing: 0.25,   // time between the enemies of one wave
     // Идеи 2026-11-24 (adaptive waves, user decision: replaces the fixed list): enemies per wave =
     // village strength x perStrength x (1 + growth x (wave - 1)), at least min, at most max
@@ -88,7 +88,7 @@ window.AV_SETTINGS = {
       hp: 50,
       sight: 99,   // finds construction sites and damaged buildings this far (99 = whole field)
       speed: 0.3,
-      fear: 3,   // gets scared when an enemy comes this close
+      fear: 2,   // gets scared when an enemy comes closer than two tiles
       repair: 5,   // HP repaired per hit (one hit per action interval)
       fearDelay: 2,   // a scared Builder runs to a shelter by itself after this long
       perSite: 3,   // at most this many Builders work on one building
@@ -309,6 +309,7 @@ window.AV_SETTINGS = {
       after: 3,   // exits stay closed this long after the last meteor
     },
     plague: {
+      contactTime: 3,   // follow the same healthy target before spreading the plague
       duration: 30,
       patients: 1,   // villagers that fall sick at the start
       zeroSpeed: 1.5,   // the first patients move this much faster while the plague lasts
@@ -390,7 +391,8 @@ window.AV_SETTINGS = {
     duration: 30,   // a drink lasts this long ...
     heal: 1,   // ... and heals this many HP per second
   },
-  wall: {   // a ring of wall on a new outer ring (Wall choice, the Castle, phase-2 budget); it stays when the village grows further
+  wall: {
+    villagerSpeed: 0.5,   // movement through completed solid wall tiles
     hp: 80,   // health of a stone wall tile / gate; at 0 it breaks and Builders rebuild it
     work: 4,   // time a Builder needs to build one stone wall tile (and to repair a broken-down one to full)
     wood: {   // Идеи 2026-11-25: walls before the Castle are wooden (they stay wooden)
