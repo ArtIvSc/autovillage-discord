@@ -90,7 +90,7 @@ window.AV_SETTINGS = {
       fear: 2,   // gets scared when an enemy comes closer than two tiles
       repair: 5,   // HP repaired per hit (one hit per action interval)
       fearDelay: 2,   // a scared Builder runs to a shelter by itself after this long
-      perSite: 3,   // at most this many Builders work on one building
+      perSite: 2,   // at most this many Builders work on one building
     },
     knight: {
       hp: 40,
@@ -341,16 +341,17 @@ window.AV_SETTINGS = {
     speed: 1.5,   // villagers walk this much faster on a road
     hp: 20,   // a road tile's health (roads are no longer damaged by enemies or meteors since 2026-11-24)
   },
-  towns: {   // new villages (Идеи 2026-11-24): once the wall is finished, Builders lay a road from a gate to a new village
-    roadMin: 10,   // the road from a gate is a random length from roadMin ...
-    roadMax: 30,   // ... to roadMax tiles (Идеи 2026-11-24)
+  towns: {   // the capital sends Builders through its gates; grown villages then send their own
+    roadBase: 20,   // minimum length to the first additional village
+    roadStep: 10,   // each subsequent founding road gets longer
+    roadVariance: 10,   // additional random length, inclusive
     startSize: 2,   // a new village starts as N x N tiles at the end of the road and grows by rings as buildings are placed
     buildEvery: [15, 30],   // independent project schedule for each village
     sizeMin: 5,   // its largest size is random from sizeMin x sizeMin ...
-    sizeMax: 15,   // ... to sizeMax x sizeMax (rounded to even sizes 6 ... 14: villages grow by rings of 2); when reached, the next road starts
+    sizeMax: 15,   // ... to sizeMax x sizeMax (even sizes 6 ... 14); at full size the village can found a child
   },
   phase2: {   // realm phase: buildings come by themselves, the bar shows decisions
-    startVillages: 2,   // founded villages beyond the capital needed to start the realm phase
+    startVillages: 1,   // founded villages beyond the capital needed to start the realm phase
     buildEvery: [15, 30],   // a new building (site) every 15-30 s
     decisionEvery: [30, 60],   // a new decision every 30-60 s
     decisionTime: 20,   // time to answer; then the second answer (refuse / decline / ignore) happens
