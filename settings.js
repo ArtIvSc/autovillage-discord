@@ -24,7 +24,7 @@ window.AV_SETTINGS = {
       farm: 2,
       well: 1.5,
       tavern: 1,
-      wall: 0.5,   // rarer (the idea's example)
+      wall: 0.1,   // rare construction choice
       meteor: 1,
       plague: 1,
       quake: 1,
@@ -38,8 +38,7 @@ window.AV_SETTINGS = {
   },
   waves: {
     first: 1,   // first wave warning at this time
-    respite: 10,   // time after the previous wave is cleared
-    warning: 2,   // delay before enemies arrive after the first wave announcement
+    warning: 2,   // delay before enemies arrive after each wave announcement
     spacing: 0.25,   // time between the enemies of one wave
     // Идеи 2026-11-24 (adaptive waves, user decision: replaces the fixed list): enemies per wave =
     // village strength x perStrength x (1 + growth x (wave - 1)), at least min, at most max
@@ -346,11 +345,12 @@ window.AV_SETTINGS = {
     roadMin: 10,   // the road from a gate is a random length from roadMin ...
     roadMax: 30,   // ... to roadMax tiles (Идеи 2026-11-24)
     startSize: 2,   // a new village starts as N x N tiles at the end of the road and grows by rings as buildings are placed
+    buildEvery: [15, 30],   // independent project schedule for each village
     sizeMin: 5,   // its largest size is random from sizeMin x sizeMin ...
     sizeMax: 15,   // ... to sizeMax x sizeMax (rounded to even sizes 6 ... 14: villages grow by rings of 2); when reached, the next road starts
   },
   phase2: {   // realm phase: buildings come by themselves, the bar shows decisions
-    startVillages: 3,   // founded villages beyond the capital needed to start the realm phase
+    startVillages: 2,   // founded villages beyond the capital needed to start the realm phase
     buildEvery: [15, 30],   // a new building (site) every 15-30 s
     decisionEvery: [30, 60],   // a new decision every 30-60 s
     decisionTime: 20,   // time to answer; then the second answer (refuse / decline / ignore) happens
