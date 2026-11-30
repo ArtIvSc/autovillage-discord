@@ -4,10 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>AutoVillage</title>
-<link rel="stylesheet" href="game.css?v=2bbaad0c">
+<link rel="stylesheet" href="game.css?v=c02017f0">
 </head>
 <body>
 <canvas id="c"></canvas>
+<p id="discordDebugLoading" hidden role="status">Loading developer mode…</p>
 <div id="ui">
   <div class="panel menuCompact" id="pMenu">
     <div id="offlineMenu">
@@ -34,7 +35,7 @@
       </div>
       <button data-feedback>Feedback</button>
     </div>
-    <div class="ver">v0.341 · web</div>
+    <div class="ver">v0.343 · web</div>
     <p id="discordDebugNotice" class="msg" hidden role="status"></p>
   </div>
   <div class="panel menuCompact" id="pSet">
@@ -48,6 +49,7 @@
       <button data-go="pAbout">About</button>
     </div>
     <button id="discordDebugStart" hidden>Developer mode</button>
+    <p id="discordDebugStatus" class="msg" hidden role="status"></p>
     <button id="discordDebugExit" hidden>Return to regular play</button>
     <button data-back>Back</button>
   </div>
@@ -126,8 +128,8 @@
     <button id="bOverMenu">Main menu</button>
   </div>
 </div>
-<script src="discord.js?v=5cc03d7c"></script>
+<script src="discord.js?v=38013172"></script>
 <script src="settings.js?v=1e588fe9"></script>
-<script src="game.js?v=f54a29c1"></script>
+<script src="game.js?v=6f2ed3cf"></script>
 </body>
 </html>
