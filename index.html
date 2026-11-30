@@ -20,7 +20,7 @@
     </div>
     <div id="rankedMenu" hidden>
       <h2>Your nickname</h2>
-      <p id="nickRules">Shown on the weekly leaderboard. Letters A–Z only, 3–20 long.</p>
+      <p id="nickRules">Shown on the monthly leaderboard. Letters A–Z only, 3–20 long.</p>
       <form id="rankedPlay">
         <input type="text" id="iNick" aria-label="Nickname" aria-describedby="nickRules" maxlength="20" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="DarkKnight">
         <div class="msg" id="nickMsg" role="status"></div>
@@ -35,7 +35,7 @@
       </div>
       <button data-feedback>Feedback</button>
     </div>
-    <div class="ver">v0.344 · web</div>
+    <div class="ver">v0.345 · web</div>
     <p id="discordDebugNotice" class="msg" hidden role="status"></p>
   </div>
   <div class="panel menuCompact" id="pSet">
@@ -94,10 +94,9 @@
     </form>
   </div>
   <div class="panel" id="pTop">
-    <h2 id="topTitle">Best of the week</h2>
+    <h2>Best of the month</h2>
     <ul class="top" id="topList"></ul>
     <div class="msg" id="topMsg"></div>
-    <button id="bTopPeriod">Best of the month</button>
     <button data-back>Back</button>
   </div>
   <div class="panel menuCompact" id="pFeedback">
@@ -130,6 +129,6 @@
 </div>
 <script src="discord.js?v=38013172"></script>
 <script src="settings.js?v=1e588fe9"></script>
-<script src="game.js?v=5a17c054"></script>
+<script src="game.js?v=d18b2405"></script>
 </body>
 </html>
