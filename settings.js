@@ -345,6 +345,7 @@ window.AV_SETTINGS = {
     roadBase: 20,   // minimum length to the first additional village
     roadStep: 10,   // each subsequent founding road gets longer
     roadVariance: 10,   // additional random length, inclusive
+    branchRoadLength: [10, 30],   // roads from secondary villages, including bends
     startSize: 2,   // a new village starts as N x N tiles at the end of the road and grows by rings as buildings are placed
     buildEvery: [15, 30],   // independent project schedule for each village
     sizeMin: 5,   // its largest size is random from sizeMin x sizeMin ...
@@ -356,6 +357,7 @@ window.AV_SETTINGS = {
     decisionEvery: [30, 60],   // a new decision every 30-60 s
     decisionTime: 20,   // time to answer; then the second answer (refuse / decline / ignore) happens
     budgetEvery: 30,   // seconds of active play at real-time speed between budget prompts
+    budgetDuration: 20,   // real seconds to adjust the realm budget before the next decision
     leash: 8,   // fighters only go after enemies this close to their own village; workers only work inside it
     // Идеи 2026-11-25: fighters of one type group into squads that move together, go further and are dragged as one
     squadMin: 3,   // a squad forms once this many free fighters of one type live in one village ...
