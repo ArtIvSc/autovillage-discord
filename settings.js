@@ -358,11 +358,11 @@ window.AV_SETTINGS = {
     decisionTime: 20,   // time to answer; then the second answer (refuse / decline / ignore) happens
     budgetEvery: 30,   // seconds of active play at real-time speed between budget prompts
     budgetDuration: 20,   // real seconds to adjust the realm budget before the next decision
-    leash: 8,   // fighters only go after enemies this close to their own village; workers only work inside it
-    // Идеи 2026-11-25: fighters of one type group into squads that move together, go further and are dragged as one
+    patrolMargin: 1.5,   // soldiers patrol outside the village boundary
+    defenseReach: 3,    // the farthest a defender pursues a threat beyond the village
+    defenseSight: 5,    // a defender breaks patrol only when a threat is this close
     squadMin: 3,   // a squad forms once this many free fighters of one type live in one village ...
     squadMax: 15,   // ... and holds at most this many
-    squadLeash: 16,   // squads go after enemies this far from their village
     squadFight: 3,   // squad members fight enemies this close to their leader, otherwise keep formation
     enemySquadMin: 10,   // phase-2 wave enemies come in squads of this many ...
     enemySquadMax: 20,   // ... to this many, one enemy type per squad (they can't be dragged)
