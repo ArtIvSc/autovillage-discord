@@ -348,8 +348,8 @@ window.AV_SETTINGS = {
     branchRoadLength: [10, 30],   // roads from secondary villages, including bends
     startSize: 2,   // a new village starts as N x N tiles at the end of the road and grows by rings as buildings are placed
     buildEvery: [15, 30],   // independent project schedule for each village
-    sizeMin: 5,   // its largest size is random from sizeMin x sizeMin ...
-    sizeMax: 15,   // ... to sizeMax x sizeMax (even sizes 6 ... 14); at full size the village can found a child
+    branchSizeRange: [5, 10],   // first child settlement threshold, rounded to an available even field size
+    branchSizeStep: 10,   // each additional child adds this to both limits of the threshold range
   },
   phase2: {   // realm phase: buildings come by themselves, the bar shows decisions
     startVillages: 1,   // founded villages beyond the capital needed to start the realm phase
@@ -361,13 +361,12 @@ window.AV_SETTINGS = {
     patrolMargin: 1.5,   // soldiers patrol outside the village boundary
     defenseReach: 3,    // the farthest a defender pursues a threat beyond the village
     defenseSight: 5,    // a defender breaks patrol only when a threat is this close
-    squadMin: 3,   // a squad forms once this many free fighters of one type live in one village ...
-    squadMax: 15,   // ... and holds at most this many
+    squadWarningRange: 12,   // overview squads receive warnings this far beyond the settlement
+    squadPatrolRange: [1, 5],   // distance from the village edge to a nearby random patrol stop
+    squadPatrolPause: 1.5,   // game seconds to wait at each patrol stop
     squadFight: 3,   // squad members fight enemies this close to their leader, otherwise keep formation
     enemySquadMin: 10,   // phase-2 wave enemies come in squads of this many ...
     enemySquadMax: 20,   // ... to this many, one enemy type per squad (they can't be dragged)
-    defenseMin: 50,   // temporary capital defenders on arrival of the first enemy
-    defenseMax: 100,   // two per enemy, bounded by these two settings
     budget: {   // Идеи 2026-11-25: default shares (%) of what is built by itself; the player sets them in the Budget panel
       military: 50,
       food: 35,
