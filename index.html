@@ -4,10 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>AutoVillage</title>
-<link rel="stylesheet" href="game.css?v=c02017f0">
+<link rel="stylesheet" href="game.css?v=7a56b160">
 </head>
 <body>
 <canvas id="c"></canvas>
+<button id="bBudget" type="button" aria-controls="pBudget" aria-expanded="false" hidden>Budget</button>
 <p id="discordDebugLoading" hidden role="status">Loading developer mode…</p>
 <div id="ui">
   <div class="panel menuCompact" id="pMenu">
@@ -35,7 +36,7 @@
       </div>
       <button data-feedback>Feedback</button>
     </div>
-    <div class="ver">v0.353 · web</div>
+    <div class="ver">v0.354 · web</div>
     <p id="discordDebugNotice" class="msg" hidden role="status"></p>
   </div>
   <div class="panel menuCompact" id="pSet">
@@ -81,7 +82,27 @@
     <label>Military <span id="vMil"></span><input type="range" id="bMil" min="0" max="100"></label>
     <label>Food <span id="vFood"></span><input type="range" id="bFood" min="0" max="100"></label>
     <label>Culture <span id="vCult"></span><input type="range" id="bCult" min="0" max="100"></label>
-    <button id="bBudgetOk">Done</button>
+    <button id="bBudgetOk">Apply</button>
+    <button id="bBudgetClose">Close</button>
+  </div>
+  <div class="panel" id="pSettlement" role="dialog" aria-labelledby="settlementName">
+    <h2 id="settlementName"></h2>
+    <button class="villageAction" id="bProtectSettlement" type="button" aria-label="Protect" aria-pressed="false" title="Protect">
+      <img src="assets/village_protect.png" alt="">
+    </button>
+    <button class="villageAction" id="bAttackSettlement" type="button" aria-label="Attack" aria-pressed="false" aria-disabled="true" title="Attack village">
+      <img src="assets/village_attack.png" alt="">
+    </button>
+    <button class="villageAction" id="bTradeSettlement" type="button" aria-label="Trade" aria-pressed="false" title="Trade disabled">
+      <img src="assets/village_trade.png" alt="">
+    </button>
+    <button id="bCloseSettlement" type="button">Close</button>
+  </div>
+  <div class="panel menuCompact" id="pAttack" role="dialog" aria-labelledby="attackHeading">
+    <h2 id="attackHeading">Attack this village?</h2>
+    <p id="attackPlan"></p>
+    <button id="bConfirmAttack" type="button">Attack</button>
+    <button id="bCancelAttack" type="button">Cancel</button>
   </div>
   <div class="panel menuCompact" id="pCapitalName">
     <h2>Name your capital</h2>
@@ -128,7 +149,7 @@
   </div>
 </div>
 <script src="discord.js?v=38013172"></script>
-<script src="settings.js?v=6cf51d39"></script>
-<script src="game.js?v=998c4c23"></script>
+<script src="settings.js?v=e26ce00c"></script>
+<script src="game.js?v=5dd6f48b"></script>
 </body>
 </html>

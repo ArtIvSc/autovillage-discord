@@ -83,6 +83,10 @@ window.AV_SETTINGS = {
     maxAlive: 10,   // ... while fewer than this many of them are alive
   },
   units: {
+    merchant: {
+      hp: 35,
+      speed: 0.75,
+    },
     builder: {
       hp: 50,
       sight: 99,   // finds construction sites and damaged buildings this far (99 = whole field)
@@ -137,7 +141,7 @@ window.AV_SETTINGS = {
       recruit: 99,   // picks free fighters within this distance (99 = whole field)
       fight: 3,   // the squad fights enemies this close to the Commander
       lead: 2.5,   // stops this far from the enemy group it leads the squad to
-      rally: 2,   // waits until its squad is on average this close before moving on
+      rally: 2,   // average distance for ready fighters, with a five-game-second wait limit
       danger: 1.5,   // an enemy this close (or a hit in the last 2 s) sends it back to its squad
       keepApart: 4,   // Commanders keep at least this far from each other
     },
@@ -220,6 +224,10 @@ window.AV_SETTINGS = {
     builderHouse: {
       hp: 20,
       shelter: 3,   // villagers it can shelter
+    },
+    market: {
+      hp: 40,
+      size: 2,   // tiles per side
     },
     knightHouse: {
       hp: 50,
@@ -352,21 +360,30 @@ window.AV_SETTINGS = {
     branchSizeStep: 10,   // each additional child adds this to both limits of the threshold range
   },
   phase2: {   // realm phase: buildings come by themselves, the bar shows decisions
+    secessionChecks: 3,   // consecutive diplomatic checks a formerly annexed village can endure
+    conquestSupplyGrace: 90,   // minimum seconds before a conquered district can accrue hardship
+    hostileRaidEvery: 90,   // minimum recovery time between attacks by a hostile village
+    roadSecessionDelay: 90,   // continuous seconds without a road before a capital district separates
+    secessionHappiness: 0.5,   // minimum happy share for an annexed village to remain stable
+    tradeCargo: 20,   // most food or water carried per trip
+    tradeReserve: 20,   // minimum stock the capital keeps before exporting
+    recruitsPerBuilding: 5,   // concurrent fighters produced by each active military building
     startVillages: 1,   // founded villages beyond the capital needed to start the realm phase
     buildEvery: [15, 30],   // a new building (site) every 15-30 s
     decisionEvery: [30, 60],   // a new decision every 30-60 s
     decisionTime: 20,   // time to answer; then the second answer (refuse / decline / ignore) happens
-    budgetEvery: 30,   // seconds of active play at real-time speed between budget prompts
-    budgetDuration: 20,   // real seconds to adjust the realm budget before the next decision
+    budgetApplyDelay: 30,   // game seconds before a confirmed realm budget takes effect
     patrolMargin: 1.5,   // soldiers patrol outside the village boundary
     defenseReach: 3,    // the farthest a defender pursues a threat beyond the village
     defenseSight: 5,    // a defender breaks patrol only when a threat is this close
-    squadWarningRange: 12,   // overview squads receive warnings this far beyond the settlement
+    squadWarningRange: 12,   // squads receive warnings this far beyond the settlement
+    squadDefenseRatio: 1.25,   // defenders sent for each point of enemy strength
+    squadSpacing: 0.33,   // base distance between marching formation positions
     squadPatrolRange: [1, 5],   // distance from the village edge to a nearby random patrol stop
     squadPatrolPause: 1.5,   // game seconds to wait at each patrol stop
     squadFight: 3,   // squad members fight enemies this close to their leader, otherwise keep formation
     enemySquadMin: 10,   // phase-2 wave enemies come in squads of this many ...
-    enemySquadMax: 20,   // ... to this many, one enemy type per squad (they can't be dragged)
+    enemySquadMax: 20,   // ... to this many, with the wave's mix of enemy types
     budget: {   // Идеи 2026-11-25: default shares (%) of what is built by itself; the player sets them in the Budget panel
       military: 50,
       food: 35,
