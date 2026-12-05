@@ -198,6 +198,7 @@ window.AV_SETTINGS = {
       hp: 35,
       speed: 0.18,
       size: 0.8,
+      damage: 1,   // melee fallback when no fighter remains in its realm squad
       heal: 8,   // HP healed to a wounded enemy ...
       every: 2,   // ... every N s
       range: 2,   // from this distance
